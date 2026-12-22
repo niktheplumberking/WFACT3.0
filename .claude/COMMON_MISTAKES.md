@@ -3,7 +3,7 @@
 Read at session start. Each item was paid for in a real incident (see `PROGRESS.md` for evidence).
 
 1. **Pushing `main` deploys the Cockpit to production.** Work on `huraira-work`; push `main` only when Huraira says so
-   (CLAUDE.md Part C). Local `main` can lag `origin/main`; check `git rev-parse main origin/main` first.
+   (Factory Completion Plan Part C). Local `main` can lag `origin/main`; check `git rev-parse main origin/main` first.
 2. **Marking a step done on your own report.** Done means a separate check passed (test, SQL, CI run id, browser).
    Run `/step-close <id>`, then `node scripts/check-trackers.mjs` must print OK.
 3. **Vercel Hobby has a 12-serverless-function ceiling** (Step 20). It caused a silent outage once. Do not add API routes

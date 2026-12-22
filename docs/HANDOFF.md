@@ -235,7 +235,7 @@ Supabase project `mcaxxhgjptwowwrluhra` is canonical (BLOCKED-ON-NICK.md). There
 
 ## 9. Read these; ignore those
 
-**Read**: this file → `CLAUDE.md` → Factory Completion Plan Part C and the step you are on → `PROGRESS.md` (top 60 lines + that step's section) → `BLOCKED-ON-NICK.md` top table → `memory/context.md` (provisional) → the Blueprint section the step cites.
+**Read**: this file → `CLAUDE.md` → Factory Completion Plan Part C and the step you are on → `PROGRESS.md` (top through "Next up" + that step's section) → `BLOCKED-ON-NICK.md` top table → `memory/context.md` (provisional) → the Blueprint section the step cites.
 **Do not use as guidance**: anything in `docs/archive/` (manifest explains), the Addendum's section 2, the sprint-era tables in `BLOCKED-ON-NICK.md`, `.claude/completions/*` and `.claude/sessions/*` (history).
 
 ---

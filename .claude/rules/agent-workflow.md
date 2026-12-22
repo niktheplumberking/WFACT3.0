@@ -4,7 +4,7 @@ These add to the Standard Operating Rules (Factory Completion Plan Part C), whic
 
 ## Before touching anything
 1. `git status --short`, `git log --oneline -5`, `node scripts/check-trackers.mjs` (must print OK).
-2. Other sessions commit and push in this checkout. Check `git reflog show origin/main` before and after committing; stage **named paths only**
+2. Other sessions commit and push in this checkout. Check `git reflog show origin/main` (ref missing: `git fetch origin main` first) before and after committing; stage **named paths only**
    (never `git add -A` or `git add .`); never revert, stash or reformat changes you did not make.
 3. Restate the task and its "done when" in one or two lines. If the step's Part D prompt has no exit check, write one first.
 
