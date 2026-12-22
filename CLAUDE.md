@@ -1,6 +1,11 @@
 # WFACT 3.0 — Law File
 
-Every agent (human or AI) reads this file first, before touching anything else in this repo.
+**Scope:** this file, `.claude/CLAUDE.md`, `.claude/rules/`, the Session Start Protocol and the graphify rules apply to work on the
+WFACT 3.0 factory: any task that reads, changes or reports on this repo, its Cockpit, database, jobs or deploys. They then apply in
+full. If this repo is only checked out beside the project your task is about, skip them and follow that project's own rules.
+Skipping them never permits spending, launching or sending anything without a human's approval.
+
+Every agent (human or AI) working on the factory reads this file first, before touching anything else in this repo.
 This file is the executable summary of `docs/WFACT-3.0-Playbook.md`, `docs/archive/sprint-100-hour/WFACT-3.0-Execution-Roadmap.md`,
 and `docs/WFACT-3.0-Ecosystem-Blueprint.md`. Where this file and those docs disagree, the docs are the
 source of truth and this file is stale — fix this file, don't trust it blindly.
@@ -25,7 +30,7 @@ time-sensitive (model IDs, pricing, credentials) before relying on it.
 (websites only, no e-commerce). Scope fence, schedule and cost cap: `docs/MVP-CUTLINE.md`. It overrides the Execution order above.
 The window was due 2026-10-14; the current order of work is the "Next up" list at the top of `PROGRESS.md`.
 
-A consolidated, verified orientation (goals, current state, backlog, next task) is `docs/HANDOFF.md`; read it first.
+A consolidated, verified orientation (goals, current state, backlog, next task) is `docs/HANDOFF.md`; read it when you need orientation.
 Live status is in `PROGRESS.md`; everything waiting on Nick is in `BLOCKED-ON-NICK.md`. The document index is
 `docs/INDEX.md`. The sprint-era phrasing elsewhere in this file ("proof sprint", "Phase 1") is history; the
 law sections below still apply unchanged.
@@ -80,8 +85,9 @@ upgrade ever removes this.
   including NOT-COVERED items stated plainly, never hidden.
 - **Hosting law**: Hostinger for live sites, Vercel for previews only. Zero ambiguity, enforced by a
   guard script.
-- **Gate + registry verification culture**: the 78-check registry that re-proves things on demand. This
-  is the direct fix for 2.0's worst failure and is non-negotiable.
+- **Gate + registry verification culture**: the check registry that re-proves things on demand
+  (`packages/verification/config/eval-registry.json`; 2.0's 78-check source list is not in this repo). This is the direct fix for
+  2.0's worst failure and is non-negotiable.
 - **Template-first doctrine**: standing law until one-shot generation is proven at scale. Only lifted
   once the registry shows N consecutive from-scratch builds passing at the same defect rate.
 - **Mail engine pattern**: event bus off email, not paid webhooks.
@@ -141,11 +147,11 @@ They add to Part C of the Factory Completion Plan; Part C wins on conflict. Non-
 
 ## Session Start Protocol ⚡
 
-**MANDATORY** at start of each session:
+**MANDATORY** at the start of each factory session (see Scope at the top):
 
 ```bash
-# Load essential docs (~800 tokens - 2 min read)
-✓ .claude/COMMON_MISTAKES.md      # ⚠️ CRITICAL - Read FIRST
+# Load essential docs (~7 KB)
+✓ .claude/COMMON_MISTAKES.md      # Read before the other two
 ✓ .claude/QUICK_START.md          # Essential commands
 ✓ .claude/ARCHITECTURE_MAP.md     # File locations
 ```
@@ -183,6 +189,8 @@ They add to Part C of the Factory Completion Plan; Part C wins on conflict. Non-
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
 
 Rules:
+- If the `graphify` command is not installed (cloud sessions), use `graphify-out/wiki/index.md` and grep instead, and say in your
+  report that `graphify update .` was not run.
 - For codebase questions, first run `graphify query "<question>"` when graphify-out/graph.json exists. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
